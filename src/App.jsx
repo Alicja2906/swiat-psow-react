@@ -15,15 +15,15 @@ const psy = [
     description:
     "Maltańczyk to niewielka rasa psa znana z długiej, białej i jedwabistej sierści. Psy tej rasy są bardzo towarzyskie, przyjazne i mocno przywiązują się do swoich właścicieli. Maltańczyki dobrze odnajdują się w mieszkaniach i są chętnie wybierane przez rodziny oraz osoby starsze. Pomimo małych rozmiarów są energiczne i lubią wspólną zabawę.",
     images: [
-      {
-        src: "/images/maltanczyk1.jfif",
-        alt: "Maltańczyk na kanapie"
-      },
-      {
-        src: "/images/maltanczyk2.jfif",
-        alt: "Maltańczyk pod kocem"
-      }
-    ]
+  {
+    src: `${import.meta.env.BASE_URL}images/maltanczyk1.jfif`,
+    alt: "Maltańczyk na kanapie"
+  },
+  {
+    src: `${import.meta.env.BASE_URL}images/maltanczyk2.jfif`,
+    alt: "Maltańczyk pod kocem"
+  }
+]
   },
 
   {
@@ -32,15 +32,15 @@ const psy = [
     description:
     "Pudel miniaturowy jest rasą cenioną za inteligencję i łatwość szkolenia. Charakteryzuje się kręconą sierścią, która występuje w wielu kolorach. Psy tej rasy są aktywne, chętnie uczą się nowych komend i lubią spędzać czas z ludźmi. Dzięki swojej inteligencji pudle często osiągają bardzo dobre wyniki w psich sportach i konkursach posłuszeństwa.",
     images: [
-      {
-        src: "/images/pudel1.jfif",
-        alt: "Pudel w śniegu"
-      },
-      {
-        src: "/images/pudel2.jfif",
-        alt: "Pudel w pokoju"
-      }
-    ]
+  {
+    src: `${import.meta.env.BASE_URL}images/pudel1.jfif`,
+    alt: "Pudel w śniegu"
+  },
+  {
+    src: `${import.meta.env.BASE_URL}images/pudel2.jfif`,
+    alt: "Pudel w pokoju"
+  }
+]
   },
 
   {
@@ -49,15 +49,15 @@ const psy = [
     description:
     "Beagle to średniej wielkości pies gończy, który słynie z doskonałego węchu i dużej energii. Rasa ta została wyhodowana do tropienia zwierzyny, dlatego beagle uwielbiają spacery i odkrywanie nowych zapachów. Są przyjazne, wesołe i dobrze dogadują się zarówno z ludźmi, jak i innymi psami. Dzięki swojemu pogodnemu usposobieniu są popularnymi psami rodzinnymi.",
     images: [
-      {
-        src: "/images/beagle1.jfif",
-        alt: "Mały beagle"
-      },
-      {
-        src: "/images/beagle2.jfif",
-        alt: "Beagle na spacerze"
-      }
-    ]
+  {
+    src: `${import.meta.env.BASE_URL}images/beagle1.jfif`,
+    alt: "Mały beagle"
+  },
+  {
+    src: `${import.meta.env.BASE_URL}images/beagle2.jfif`,
+    alt: "Beagle na spacerze"
+  }
+]
   }
 ];
 

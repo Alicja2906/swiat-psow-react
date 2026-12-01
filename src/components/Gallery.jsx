@@ -1,7 +1,6 @@
-
 function Gallery({ images }) {
   return (
-    <div className="galeria">
+    <div className="gallery">
       {images.map((image, index) => (
         <img
           key={index}
