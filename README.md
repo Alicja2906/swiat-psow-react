@@ -1,16 +1,35 @@
-# React + Vite
+# Świat psów
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Opis projektu
 
-Currently, two official plugins are available:
+Świat psów to strona internetowa przedstawiająca trzy rasy psów: Maltańczyka, Beagle i Pudla miniaturowego.
+Projekt został przeniesiony z HTML, CSS, JavaScript do React z wykorzystaniem narzędzia Vite.
+Strona zawiera opisy ras, galerie zdjęć, interaktywny quiz, zmianę motywu oraz możliwość dodania ras do ulubionych.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Wykorzystane technologie
 
-## React Compiler
+HTML5, CSS3, JavaScript, React, JSX, useState, useEffect, Node.js, npm, Vite, Git, Github, Github Actions, Github Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Uruchomienie lokalne
 
-## Expanding the Oxlint configuration
+1 - Sklonowanie repozytorium: git clone https://github.com/Alicja2906/swiat-psow-react.git
+2 - Przejście do folderu projektu: cd swiat-psow-react
+3 - Zainstalowanie zależności: npm install
+4 - Uruchomienie projektu: npm run dev
+5 - Otworzenie adresu wyświetlonego w terminalu
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Budowanie projektu
+
+Żeby zbudować aplikację: npm run build
+
+## Repozytorium Github
+
+https://github.com/Alicja2906/swiat-psow-react
+
+## Opublikowana strona
+
+https://alicja2906.github.io/swiat-psow-react/
+
+## Automatyczne wdrażanie
+
+Projekt wykorzystuje Github Actions. Po wykonaniu push do gałęzi main następuje automatyczna instalacja zależności, budowanie projektu i publikacja na Github Pages.
