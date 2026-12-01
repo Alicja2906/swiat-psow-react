@@ -1,122 +1,146 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Header from "./components/Header";
+import DogSection from "./components/DogSection";
+import Quiz from "./components/Quiz";
+import ThemeButton from "./components/ThemeButton";
+import Footer from "./components/Footer";
+
+import "./App.css";
+
+const psy = [
+  {
+    id: "maltanczyk",
+    name: "Maltańczyk",
+    description:
+    "Maltańczyk to niewielka rasa psa znana z długiej, białej i jedwabistej sierści. Psy tej rasy są bardzo towarzyskie, przyjazne i mocno przywiązują się do swoich właścicieli. Maltańczyki dobrze odnajdują się w mieszkaniach i są chętnie wybierane przez rodziny oraz osoby starsze. Pomimo małych rozmiarów są energiczne i lubią wspólną zabawę.",
+    images: [
+      {
+        src: "/images/maltanczyk1.jfif",
+        alt: "Maltańczyk na kanapie"
+      },
+      {
+        src: "/images/maltanczyk2.jfif",
+        alt: "Maltańczyk pod kocem"
+      }
+    ]
+  },
+
+  {
+    id: "pudel",
+    name: "Pudel miniaturowy",
+    description:
+    "Pudel miniaturowy jest rasą cenioną za inteligencję i łatwość szkolenia. Charakteryzuje się kręconą sierścią, która występuje w wielu kolorach. Psy tej rasy są aktywne, chętnie uczą się nowych komend i lubią spędzać czas z ludźmi. Dzięki swojej inteligencji pudle często osiągają bardzo dobre wyniki w psich sportach i konkursach posłuszeństwa.",
+    images: [
+      {
+        src: "/images/pudel1.jfif",
+        alt: "Pudel w śniegu"
+      },
+      {
+        src: "/images/pudel2.jfif",
+        alt: "Pudel w pokoju"
+      }
+    ]
+  },
+
+  {
+    id: "beagle",
+    name: "Beagle",
+    description:
+    "Beagle to średniej wielkości pies gończy, który słynie z doskonałego węchu i dużej energii. Rasa ta została wyhodowana do tropienia zwierzyny, dlatego beagle uwielbiają spacery i odkrywanie nowych zapachów. Są przyjazne, wesołe i dobrze dogadują się zarówno z ludźmi, jak i innymi psami. Dzięki swojemu pogodnemu usposobieniu są popularnymi psami rodzinnymi.",
+    images: [
+      {
+        src: "/images/beagle1.jfif",
+        alt: "Mały beagle"
+      },
+      {
+        src: "/images/beagle2.jfif",
+        alt: "Beagle na spacerze"
+      }
+    ]
+  }
+];
+
+function App(){
+  const [darkMode, setDarkMode] = useState(false);
+  const [favorites, setFavorites] = useState([]);
+
+  const [showTopButton, setShowTopButton] = useState(false);
+
+  function zmienMotyw(){
+    setDarkMode(previous => !previous);
+  }
+
+  function toggleFavorite(id){
+    setFavorites(previous => previous.includes(id) ? previous.filter(item => item !== id):[...previous, id]);
+  }
+
+  useEffect(() => {
+    function handleScroll(){
+      setShowTopButton(window.scrollY > 300);
+    }
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  function scrollToTop(){
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+    <div className={darkMode ? "app dark" : "app"}>
+      <ThemeButton
+        darkMode={darkMode}
+        onToggle={zmienMotyw}
+        />
+
+        <Header />
+        <main>
+          <section id="opis">
+          <h2>O psach</h2>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Psy są jednymi z najpopularniejszych zwierząt
+            domowych na świecie. Od tysięcy lat towarzyszą
+            człowiekowi jako wierni przyjaciele i pomocnicy.
+            Występują w wielu rasach różniących się wyglądem,
+            wielkością i charakterem. Psy są inteligentne,
+            łatwo uczą się nowych umiejętności i potrafią
+            nawiązać silną więź ze swoim opiekunem.
           </p>
+        </section>
+
+        <div className="favorites-info">
+          Ulubione rasy: {favorites.length}
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+
+        {psy.map(dog => (
+          <DogSection
+            key={dog.id}
+            dog={dog}
+            isFavorite={favorites.includes(dog.id)}
+            onToggleFavorite={() => toggleFavorite(dog.id)}
+          />
+        ))}
+
+        <Quiz />
+        </main>
+
+        {showTopButton && (
+        <button id="topButton" onClick={scrollToTop}>
+          Powrót na górę
         </button>
-      </section>
+      )}
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;
